@@ -80,7 +80,6 @@ in {
     yazi
     nautilus
     claude-code
-    opencode
     thunderbird
     pdftk
     nodejs_24  # just for npm for nvim plugins. what a waste
@@ -133,6 +132,7 @@ in {
     docker-compose
     dotenv-cli
     snip # tool to use with opencode, reduces output of cli command calls
+    pkgs-unstable.opencode
   ];
 
   home.pointerCursor = {
