@@ -145,6 +145,7 @@
 
   # Allow unfree packages (Drivers, Chrome, VSCode, etc.)
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowInsecurePredicate = pkg: pkg.pname or "" == "electron";
 
   time.hardwareClockInLocalTime = true;  # for windows time issue
 
@@ -155,12 +156,12 @@
     libGL
     zlib
     glib
-    xorg.libX11
-    xorg.libXcursor
-    xorg.libXrandr
-    xorg.libXinerama
-    xorg.libXi
-    xorg.libXext
+    libx11
+    libxcursor
+    libxrandr
+    libxinerama
+    libxi
+    libxext
     libxkbcommon
     wayland
     alsa-lib

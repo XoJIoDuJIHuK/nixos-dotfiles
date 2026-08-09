@@ -68,6 +68,10 @@ let
       { type = "block"; tag = "block"; }
     ];
     route = {
+      default_domain_resolver = {
+        server = "dns-remote";
+        strategy = "prefer_ipv4";
+      };
       rules = [
         { action = "sniff"; }
         { protocol = "dns"; action = "hijack-dns"; }

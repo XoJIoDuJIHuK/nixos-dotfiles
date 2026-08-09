@@ -77,7 +77,6 @@ in {
     lazysql
     telegram-desktop
     # session-desktop # node js error. unable to update
-    vesktop # discord community wrapper for noise suppression support (apparently broken)
     yazi
     nautilus
     claude-code
@@ -88,7 +87,7 @@ in {
     deno  # for yt-dlp
     pnpm
     yarn # for frontend projects that require it. also a waste
-    mongodb-compass
+    # mongodb-compass
     prettier
     # nomachine-client # hash does not match for some reason, unable to update;
     dwarf-fortress
@@ -133,6 +132,7 @@ in {
     docker
     docker-compose
     dotenv-cli
+    snip # tool to use with opencode, reduces output of cli command calls
   ];
 
   home.pointerCursor = {
@@ -405,5 +405,5 @@ context.modules = [
 
   services.udiskie.enable = true;
 
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 }
