@@ -1,2 +1,2 @@
 #!/bin/sh
-exec zen
+exec zen-beta
