@@ -16,7 +16,6 @@ in {
     firefox
     brave
     qutebrowser
-    floorp-bin
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     git
