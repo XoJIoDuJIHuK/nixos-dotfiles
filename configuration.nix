@@ -178,12 +178,12 @@
     enable = true;
     binfmt = true;
     package = pkgs.appimage-run.override {
-      extraPkgs = pkgs: with pkgs [ 
-      libsoup_3
-      webkitgtk_4_1
-      # OrcaSlicer's Ubuntu 24.04 AppImage commonly expects these as well:
-      libmspack
-      bzip2
+      extraPkgs = pkgs: with pkgs; [
+        libsoup_3
+        webkitgtk_4_1
+        # OrcaSlicer's Ubuntu 24.04 AppImage commonly expects these as well:
+        libmspack
+        bzip2
       ];
     };
   };
