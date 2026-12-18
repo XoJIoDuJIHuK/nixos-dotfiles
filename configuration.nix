@@ -209,17 +209,4 @@
       AllowUsers = [ "aleh" ];
     };
   };
-
-  # TODO: remove
-  services.open-webui = {
-    enable = true;
-    port = 3000;
-    environment = {
-      # Point it to your vLLM server
-      OPENAI_API_BASE_URL = "http://127.0.0.1:8000/v1";
-      OPENAI_API_KEY = "none";
-      # Optional: Disable local Ollama if only using vLLM
-      ENABLE_OLLAMA = "False";
-    };
-  };
 }
