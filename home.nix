@@ -1,6 +1,7 @@
 { config, pkgs, pkgs-unstable, username, hostname, inputs, self, caelestia-shell, ... }:
 let
   dotfilesDir = "/home/${username}/.dotfiles";
+  cwim-kanban = pkgs.callPackage ./configs/cwim-kanban.nix { };
 in {
   imports = [
     ./configs/mail.nix
@@ -13,6 +14,8 @@ in {
   fonts.fontconfig.enable = true;
 
   home.packages = with pkgs; [
+    cwim-kanban
+
     firefox
     brave
     qutebrowser
@@ -131,7 +134,9 @@ in {
     docker-compose
     dotenv-cli
     snip # tool to use with opencode, reduces output of cli command calls
-    pkgs-unstable.opencode
+    # NOTE: opencode itself is installed via programs.opencode below;
+    # don't add it to home.packages again or buildEnv fails on conflicting share/config.json
+    pkgs-unstable.orca-slicer
   ];
 
   home.pointerCursor = {
@@ -403,6 +408,29 @@ context.modules = [
   };
 
   services.udiskie.enable = true;
+
+  programs.opencode = {
+    enable = true;
+    package = pkgs-unstable.opencode;
+    settings = {
+      "$schema" = "https://opencode.ai/config.json";
+      mcp.kanban = {
+        type = "local";
+        command = [ "${cwim-kanban}/bin/kanban" "mcp" ];
+        enabled = true;
+      };
+    };
+  };
+
+  # Optional: keep the Kanban web UI running in the background at http://localhost:8080
+  systemd.user.services.cwim-kanban = {
+    Unit.Description = "CWIM Kanban Web Dashboard";
+    Install.WantedBy = [ "default.target" ];
+    Service = {
+      ExecStart = "${cwim-kanban}/bin/kanban --no-open --port 12345";
+      Restart = "on-failure";
+    };
+  };
 
   home.stateVersion = "26.05";
 }
