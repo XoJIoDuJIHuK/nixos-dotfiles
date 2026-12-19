@@ -36,6 +36,10 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # brings its own nixpkgs instance with cudaSupport; do NOT make it follow ours,
+    # or the CUDA binary caches (keyed by store hashes) won't match anymore
+    llama-cpp.url = "github:ggml-org/llama.cpp";
   };
 
   outputs = {

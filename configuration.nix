@@ -7,7 +7,10 @@
     ./modules/sing-box.nix
     ./modules/printing.nix
     ./modules/power.nix
-  ] ++ lib.optional enableNvidia ./modules/nvidia.nix;
+  ] ++ lib.optionals enableNvidia [
+    ./modules/nvidia.nix
+    ./modules/ai.nix  # CUDA llama.cpp for local LLMs (Qwen); useless without the GPU
+  ];
 
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
